@@ -139,15 +139,16 @@ map("n", "<leader>cA", function()
 end, { desc = "Source Action" })
 map("n", "<F2>", vim.lsp.buf.rename, { desc = "Rename" })
 
--- Dap
-local dapContinue = function()
-  if vim.fn.filereadable(".vscode/launch.json") then
-    require("dap.ext.vscode").load_launchjs()
-  end
-  -- CustomUtil.callDotenv()
-  require("dap").continue()
-end
-map("n", "<F5>", dapContinue, { desc = "Debug" })
+-- Dap (.vscode/launch.json is read automatically; see :help dap-providers)
+map("n", "<F5>", function()
+  require("util.dap-java").continue_or_stop()
+end, { desc = "Debug start/stop" })
+map("n", "<S-F5>", function()
+  require("dap").terminate()
+end, { desc = "Debug: stop" })
+map("n", "<leader>dX", function()
+  require("dap").terminate()
+end, { desc = "Debug: stop" })
 map("n", "<F10>", function()
   require("dap").step_over()
 end)
