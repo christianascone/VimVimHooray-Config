@@ -22,6 +22,7 @@ return {
           "typescript",
           "python",
           "java",
+          "dart",
           "php",
           "html",
           "php_only",
