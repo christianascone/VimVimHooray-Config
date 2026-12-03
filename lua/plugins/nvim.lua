@@ -11,9 +11,7 @@ return {
       integrations = {
         alpha = true,
         cmp = true,
-        flash = true,
         gitsigns = true,
-        illuminate = true,
         indent_blankline = { enabled = true },
         lsp_trouble = true,
         mason = true,
@@ -27,8 +25,6 @@ return {
             information = { "undercurl" },
           },
         },
-        navic = { enabled = true, custom_bg = "lualine" },
-        neotest = true,
         noice = true,
         notify = true,
         neotree = true,
