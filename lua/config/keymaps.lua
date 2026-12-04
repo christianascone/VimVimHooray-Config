@@ -61,68 +61,12 @@ map("n", "]b", "<cmd>BufferLineCycleNext<cr>", { desc = "Next buffer" })
 map("n", "<leader>bO", "<cmd>BufferLineCloseOthers<cr>", { desc = "Close other buffers" })
 -- quit
 map("n", "<leader>qq", "<cmd>qa<cr>", { desc = "Quit all" })
--- Custom key mappings for horizontal and vertical terminals
-map("n", "<leader>th", function()
-  local count = vim.v.count
-  vim.cmd(count .. "ToggleTerm direction=horizontal")
-end, { desc = "Toggle terminal (horizontal)" })
-map("n", "<leader>tv", function()
-  vim.cmd("ToggleTerm direction=vertical")
-end, { desc = "Toggle terminal (vertical)" })
--- Lazygit
--- Custom function for opening lazygit in a floating window
-local function lazygitToggle()
-  local Terminal = require("toggleterm.terminal").Terminal
-  local lazygit = Terminal:new({
-    cmd = "lazygit",
-    dir = "git_dir", -- or whatever directory you want to open lazygit in, if not current dir
-    direction = "float",
-    float_opts = {
-      width = math.floor(vim.o.columns * 0.9),
-      height = math.floor(vim.o.lines * 0.9),
-    },
-    -- function to run on opening the terminal
-    on_open = function(term)
-      vim.cmd("startinsert!")
-    end,
-    -- close the terminal window when the process exits
-    close_on_exit = true,
-  })
-  lazygit:toggle()
-end
+-- Toggleterm / lazygit keys live in plugins/toggleterm.lua (lazy-loaded)
 
-map("n", "<leader>gg", function()
-  lazygitToggle()
-end, { noremap = true, silent = true, desc = "Toggle Lazygit" })
--- Telescope
-local builtin = require("telescope.builtin")
-map("n", "<leader>ff", function()
-  builtin.find_files({
-    no_ignore = true, -- Include files ignored by .gitignore
-    hidden = true, -- Include hidden files
-  })
-end, { desc = "Find Files" })
-map("n", "<leader><space>", builtin.git_files, { desc = "Git Files" })
-map("n", "<leader>/", builtin.live_grep, { desc = "Live grep" })
-map("n", "<leader>,", builtin.buffers, { desc = "Buffers" })
-map("n", "<leader>ss", builtin.lsp_document_symbols, { desc = "Goto Symbol" })
--- Lsp
+-- Lsp (telescope picker keys live in plugins/telescope.lua)
 map("n", "<leader>cd", vim.diagnostic.open_float, { desc = "Line Diagnostics" })
-map("n", "gd", function()
-  require("telescope.builtin").lsp_definitions({ reuse_win = true })
-end, { desc = "Goto Definition" })
-map("n", "gr", "<cmd>Telescope lsp_references<cr>", { desc = "References" })
 map("n", "gD", vim.lsp.buf.declaration, { desc = "Goto Declaration" })
-map("n", "gI", function()
-  require("telescope.builtin").lsp_implementations({ reuse_win = true })
-end, { desc = "Goto Implementation" })
-map("n", "gy", function()
-  require("telescope.builtin").lsp_type_definitions({ reuse_win = true })
-end, { desc = "Goto T[y]pe Definition" })
 map("n", "K", vim.lsp.buf.hover, { desc = "Hover" })
-map("n", "<leader>cf", function()
-  require("conform").format()
-end, { desc = "Format file" })
 map({ "n", "v" }, "<leader>ca", vim.lsp.buf.code_action, { desc = "Code Action" })
 map("n", "<leader>cA", function()
   vim.lsp.buf.code_action({
@@ -136,39 +80,8 @@ map("n", "<leader>cA", function()
 end, { desc = "Source Action" })
 map("n", "<F2>", vim.lsp.buf.rename, { desc = "Rename" })
 
--- Dap (.vscode/launch.json is read automatically; see :help dap-providers)
-map("n", "<F5>", function()
-  require("util.dap-java").continue_or_stop()
-end, { desc = "Debug start/stop" })
-map("n", "<S-F5>", function()
-  require("dap").terminate()
-end, { desc = "Debug: stop" })
-map("n", "<leader>dX", function()
-  require("dap").terminate()
-end, { desc = "Debug: stop" })
-map("n", "<F10>", function()
-  require("dap").step_over()
-end)
-map("n", "<F11>", function()
-  require("dap").step_into()
-end)
-map("n", "<F12>", function()
-  require("dap").step_out()
-end)
-map("n", "<Leader>B", function()
-  require("dap").toggle_breakpoint()
-end, { desc = "Debug: toggle breakpoint" })
--- Disabled for conflicts
--- map('n', '<Leader>lp', function() require('dap').set_breakpoint(nil, nil, vim.fn.input('Log point message: ')) end)
-map("n", "<Leader>dr", function()
-  require("dap").repl.open()
-end)
-map("n", "<Leader>dl", function()
-  require("dap").run_last()
-end)
-map({ "n", "v" }, "<Leader>dp", function()
-  require("dap.ui.widgets").preview()
-end, { desc = "Debug preview" })
+-- DAP keys live in plugins/nvim-dap.lua (lazy-loaded)
+
 -- Overseer
 map("n", "<leader>Tt", "<cmd>OverseerToggle<cr>", { desc = "Overseer Toggle" })
 map("n", "<leader>Tr", "<cmd>OverseerRun<cr>", { desc = "Overseer Run" })
