@@ -1,6 +1,7 @@
 return {
   {
     "echasnovski/mini.surround",
+    event = "VeryLazy",
     opts = {
       mappings = {
         add = "gza", -- Add surrounding in Normal and Visual modes
