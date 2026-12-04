@@ -1,6 +1,68 @@
 return {
   {
     "mfussenegger/nvim-dap",
+    lazy = true,
+    keys = {
+      {
+        "<F5>",
+        function()
+          require("util.dap-java").continue_or_stop()
+        end,
+        desc = "Debug start/stop",
+      },
+      {
+        "<S-F5>",
+        function()
+          require("dap").terminate()
+        end,
+        desc = "Debug: stop",
+      },
+      {
+        "<leader>dX",
+        function()
+          require("dap").terminate()
+        end,
+        desc = "Debug: stop",
+      },
+      { "<F10>", function()
+        require("dap").step_over()
+      end, desc = "Debug: step over" },
+      { "<F11>", function()
+        require("dap").step_into()
+      end, desc = "Debug: step into" },
+      { "<F12>", function()
+        require("dap").step_out()
+      end, desc = "Debug: step out" },
+      {
+        "<leader>B",
+        function()
+          require("dap").toggle_breakpoint()
+        end,
+        desc = "Debug: toggle breakpoint",
+      },
+      {
+        "<leader>dr",
+        function()
+          require("dap").repl.open()
+        end,
+        desc = "Debug REPL",
+      },
+      {
+        "<leader>dl",
+        function()
+          require("dap").run_last()
+        end,
+        desc = "Debug: run last",
+      },
+      {
+        "<leader>dp",
+        function()
+          require("dap.ui.widgets").preview()
+        end,
+        desc = "Debug preview",
+        mode = { "n", "v" },
+      },
+    },
     config = function()
       local Config = require("config")
       vim.api.nvim_set_hl(0, "DapStoppedLine", { default = true, link = "Visual" })
