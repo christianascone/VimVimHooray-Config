@@ -2,14 +2,14 @@
 
 ![project version](https://img.shields.io/badge/project-1.1.0-brightgreen.svg)
 
-> My LazyVim based setup for Neovim
+> Custom Neovim setup built on lazy.nvim (LazyVim-inspired layout, not the distribution).
 
 ---
 
 ## **:package: Main tools used**
 
 - [x] Neovim
-- [x] LazyVim
+- [x] lazy.nvim
 
 ---
 
@@ -43,7 +43,7 @@ Below is a table listing the plugins included in this configuration, along with 
 | **catppuccin/nvim**                    | A soothing pastel theme for Neovim.                                         |
 | **rest.nvim**                          | HTTP requests directly from Neovim.                                         |
 | **nvim-notify**                        | Notification system for Neovim.                                             |
-| **supermaven-nvim**                    | AI-powered code suggestions for Neovim.                                     |
+| **sidekick.nvim**                      | Sidekick CLI and next-edit suggestions (Copilot LSP when NES is enabled).   |
 | **nvim-web-devicons**                  | File icons for Neovim.                                                      |
 | **trouble.nvim**                       | A pretty list for showing diagnostics, references, etc.                     |
 | **todo-comments.nvim**                 | Highlight TODOs, FIXMEs, and other keywords in your code.                   |

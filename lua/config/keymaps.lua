@@ -8,8 +8,7 @@ local function map(mode, lhs, rhs, opts)
   end
   vim.keymap.set(mode, lhs, rhs, opts)
 end
--- Supermaven
--- NES starts disabled (sidekick opts.nes.enabled = false); track state to sync copilot LSP
+-- Sidekick NES starts disabled (sidekick opts.nes.enabled = false); track state to sync copilot LSP
 local _nes_enabled = false
 map("n", "<leader>cS", function()
   _nes_enabled = not _nes_enabled
@@ -42,9 +41,7 @@ map("n", "<leader>-", "<C-W>s", { desc = "Split window below", remap = true })
 map("n", "<leader>fn", "<cmd>enew<cr>", { desc = "New File" })
 -- Scroll
 map("n", "<S-Up>", ":m-2<cr>", { desc = "Move line up" })
-map("n", "<S-Up>", "<Esc>:m-2<cr>", { desc = "Move line up" })
 map("n", "<S-Down>", ":m+<cr>", { desc = "Move line down" })
-map("n", "<S-Down>", "<Esc>:m+<cr>", { desc = "Move line down" })
 map("n", "<C-S-K>", "{zz", { desc = "Go previous white line" })
 map("n", "<C-S-J>", "}zz", { desc = "Go next white line" })
 map("n", "{", "{zz", { desc = "Go previous white line" })
