@@ -1,6 +1,7 @@
 return {
   {
     "williamboman/mason.nvim",
+    event = { "BufReadPre", "BufNewFile" },
     opts = {
       ensure_installed = {
         "google-java-format",

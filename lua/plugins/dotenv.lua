@@ -1,3 +1,6 @@
-return { {
-  "tpope/vim-dotenv",
-} }
+return {
+  {
+    "tpope/vim-dotenv",
+    ft = "java",
+  },
+}
